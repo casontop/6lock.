@@ -1,0 +1,1541 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>6lockz.com</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;family=Poppins:wght@300;400;500;600;700;800;900&amp;family=Creepster&amp;display=swap" rel="stylesheet"/>
+<style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #ffffff;
+            color: #000000;
+            min-height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* MASSIVE TINY TEXT BACKGROUND - FILLS ENTIRE SCREEN */
+        .tiny-bg-text {
+            position: fixed;
+            font-size: 12px;
+            font-weight: 900;
+            color: #000000;
+            pointer-events: none;
+            z-index: -1;
+            font-family: 'Creepster', Impact, sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Animation for tiny text moving */
+        @keyframes tinyMoveRight {
+            from { transform: translateX(-100px); }
+            to { transform: translateX(calc(100vw + 100px)); }
+        }
+
+        @keyframes tinyMoveLeft {
+            from { transform: translateX(calc(100vw + 100px)); }
+            to { transform: translateX(-100px); }
+        }
+
+        .circle-1 {
+            top: 20%;
+            left: 20%;
+            animation: circularMotion1 25s linear infinite;
+        }
+
+        .circle-2 {
+            top: 60%;
+            right: 20%;
+            animation: circularMotion2 30s linear infinite reverse;
+        }
+
+        .circle-3 {
+            bottom: 20%;
+            left: 30%;
+            animation: circularMotion3 35s linear infinite;
+        }
+
+        @keyframes circularMotion1 {
+            0% { transform: rotate(0deg) translateX(200px) rotate(0deg); }
+            100% { transform: rotate(360deg) translateX(200px) rotate(-360deg); }
+        }
+
+        @keyframes circularMotion2 {
+            0% { transform: rotate(0deg) translateX(250px) rotate(0deg); }
+            100% { transform: rotate(360deg) translateX(250px) rotate(-360deg); }
+        }
+
+        @keyframes circularMotion3 {
+            0% { transform: rotate(0deg) translateX(180px) rotate(0deg); }
+            100% { transform: rotate(360deg) translateX(180px) rotate(-360deg); }
+        }
+
+        .bg-text-1 {
+            top: 10%;
+            left: -20%;
+            animation: moveRight 20s linear infinite;
+        }
+
+        .bg-text-2 {
+            top: 30%;
+            right: -20%;
+            animation: moveLeft 25s linear infinite;
+        }
+
+        .bg-text-3 {
+            top: 50%;
+            left: -20%;
+            animation: moveRight 30s linear infinite;
+        }
+
+        .bg-text-4 {
+            top: 70%;
+            right: -20%;
+            animation: moveLeft 22s linear infinite;
+        }
+
+        .bg-text-5 {
+            top: 85%;
+            left: -20%;
+            animation: moveRight 28s linear infinite;
+        }
+
+        @keyframes moveRight {
+            from {
+                transform: translateX(-100%);
+            }
+            to {
+                transform: translateX(calc(100vw + 100%));
+            }
+        }
+
+        @keyframes moveLeft {
+            from {
+                transform: translateX(100%);
+            }
+            to {
+                transform: translateX(calc(-100vw - 100%));
+            }
+        }
+
+        /* Additional floating text */
+        .floating-text {
+            position: fixed;
+            font-size: 4em;
+            font-weight: bold;
+            color: rgba(0, 0, 0, 0.05);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .float-1 {
+            top: 20%;
+            left: 20%;
+            animation: float1 15s ease-in-out infinite;
+        }
+
+        .float-2 {
+            top: 60%;
+            right: 15%;
+            animation: float2 18s ease-in-out infinite;
+        }
+
+        .float-3 {
+            top: 80%;
+            left: 40%;
+            animation: float3 12s ease-in-out infinite;
+        }
+
+        @keyframes float1 {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(100px, -50px) rotate(10deg); }
+            66% { transform: translate(-50px, 80px) rotate(-5deg); }
+        }
+
+        @keyframes float2 {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(-80px, 60px) rotate(-8deg); }
+            50% { transform: translate(120px, -40px) rotate(12deg); }
+            75% { transform: translate(-60px, -80px) rotate(-3deg); }
+        }
+
+        @keyframes float3 {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            40% { transform: translate(150px, 100px) rotate(15deg); }
+            80% { transform: translate(-100px, -60px) rotate(-10deg); }
+        }
+
+        /* Special rotating text */
+        .rotating-text {
+            position: fixed;
+            font-size: 6em;
+            font-weight: bold;
+            color: rgba(0, 0, 0, 0.04);
+            pointer-events: none;
+            z-index: -1;
+            animation: rotate 30s linear infinite;
+        }
+
+        .rotate-1 {
+            top: 15%;
+            left: 60%;
+        }
+
+        .rotate-2 {
+            top: 45%;
+            left: 10%;
+        }
+
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header with 6lockz branding */
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+            padding: 40px 0;
+        }
+
+        .brand {
+            font-size: 8em;
+            font-weight: 900;
+            font-family: 'Creepster', Impact, sans-serif;
+            color: #000000;
+            margin-bottom: 20px;
+            animation: brandPulse 4s ease-in-out infinite alternate;
+            letter-spacing: 8px;
+            text-shadow: 
+                0 0 10px rgba(0, 0, 0, 0.3),
+                0 0 20px rgba(0, 0, 0, 0.2),
+                0 0 30px rgba(0, 0, 0, 0.1);
+            text-transform: uppercase;
+            transform: rotate(-2deg);
+        }
+
+        @keyframes brandPulse {
+            from { 
+                text-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+                transform: rotate(-2deg) scale(1);
+            }
+            to { 
+                text-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+                transform: rotate(-2deg) scale(1.1);
+            }
+        }
+
+        .tagline {
+            font-size: 1.2em;
+            color: #666666;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+
+        /* Animated Tabs */
+        .tabs-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 40px;
+            background: rgba(0, 0, 0, 0.05);
+            border-radius: 15px;
+            padding: 8px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .tab {
+            padding: 20px 40px;
+            cursor: pointer;
+            border: none;
+            background: transparent;
+            color: #000000;
+            font-size: 18px;
+            font-weight: 700;
+            font-family: 'Inter', sans-serif;
+            border-radius: 10px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin: 0 5px;
+        }
+
+        .tab::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 0, 0, 0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .tab:hover::before {
+            left: 100%;
+        }
+
+        .tab:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            background: rgba(0, 0, 0, 0.05);
+        }
+
+        .tab.active {
+            background: rgba(0, 0, 0, 0.1);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+            transform: translateY(-3px);
+        }
+
+        .tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 30px;
+            height: 3px;
+            background: linear-gradient(90deg, #000000, #333333);
+            border-radius: 2px;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        @keyframes slideIn {
+            from { width: 0; }
+            to { width: 30px; }
+        }
+
+        /* Enhanced Tab Animations */
+        .tab-switch-effect {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.05);
+            z-index: 50;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .tab-switch-effect.active {
+            animation: flashEffect 0.3s ease-out;
+        }
+
+        @keyframes flashEffect {
+            0% { opacity: 0; }
+            50% { opacity: 1; }
+            100% { opacity: 0; }
+        }
+
+        /* Tab Content */
+        .tab-content {
+            display: none;
+            animation: slideInFromRight 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            min-height: 400px;
+            background: rgba(0, 0, 0, 0.02);
+            border-radius: 20px;
+            padding: 40px;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            backdrop-filter: blur(5px);
+            transform: translateX(30px);
+            opacity: 0;
+        }
+
+        .tab-content.active {
+            display: block;
+            transform: translateX(0);
+            opacity: 1;
+        }
+
+        @keyframes slideInFromRight {
+            0% {
+                opacity: 0;
+                transform: translateX(50px) scale(0.95);
+            }
+            50% {
+                opacity: 0.7;
+                transform: translateX(-10px) scale(1.02);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(0) scale(1);
+            }
+        }
+
+        @keyframes slideInFromLeft {
+            0% {
+                opacity: 0;
+                transform: translateX(-50px) scale(0.95);
+            }
+            50% {
+                opacity: 0.7;
+                transform: translateX(10px) scale(1.02);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(0) scale(1);
+            }
+        }
+
+        .tab-content h2 {
+            font-size: 2.5em;
+            color: #000000;
+            margin-bottom: 30px;
+            text-align: center;
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+
+        .empty-message {
+            text-align: center;
+            color: #999999;
+            font-size: 1.2em;
+            font-style: italic;
+            margin: 100px 0;
+        }
+
+        /* Footer */
+        .footer {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 100;
+        }
+
+        .discord-link {
+            display: inline-flex;
+            align-items: center;
+            padding: 12px 24px;
+            background: rgba(114, 137, 218, 0.2);
+            color: #000000;
+            text-decoration: none;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(114, 137, 218, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .discord-link:hover {
+            background: rgba(114, 137, 218, 0.4);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(114, 137, 218, 0.3);
+        }
+
+        .discord-icon {
+            margin-right: 8px;
+            font-size: 16px;
+        }
+
+        /* ANIMATED BOXES STYLES */
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .animated-box {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 25px;
+            border: 2px solid rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(15px);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            animation: boxSlideIn 0.8s ease-out;
+        }
+
+        .animated-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 0, 0, 0.05), transparent);
+            transition: left 0.6s;
+        }
+
+        .animated-box:hover::before {
+            left: 100%;
+        }
+
+        .animated-box:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            border-color: rgba(0, 0, 0, 0.2);
+        }
+
+        @keyframes boxSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(50px) scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .box-1 { animation-delay: 0.1s; }
+        .box-2 { animation-delay: 0.3s; }
+        .box-3 { animation-delay: 0.5s; }
+        .shortener-main { animation-delay: 0.1s; }
+        .stats-box { animation-delay: 0.3s; }
+        .recent-links { animation-delay: 0.5s; }
+
+        .box-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .box-icon {
+            font-size: 2.5em;
+            margin-right: 15px;
+            animation: iconBounce 2s ease-in-out infinite;
+        }
+
+        @keyframes iconBounce {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            50% { transform: scale(1.1) rotate(5deg); }
+        }
+
+        .box-header h3 {
+            font-size: 1.5em;
+            font-weight: 700;
+            font-family: 'Inter', sans-serif;
+            color: #000000;
+            margin: 0;
+        }
+
+        .box-content p {
+            font-size: 1em;
+            color: #555555;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        /* Sites Tab Specific Styles */
+        .box-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+
+        .stat {
+            background: rgba(0, 0, 0, 0.08);
+            padding: 8px 16px;
+            border-radius: 25px;
+            font-size: 0.9em;
+            font-weight: 600;
+            color: #000000;
+        }
+
+        .quick-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .quick-btn {
+            background: linear-gradient(135deg, #000000, #333333);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-size: 0.9em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .quick-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .quick-btn:hover::before {
+            left: 100%;
+        }
+
+        .quick-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(0, 0, 0, 0.1);
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 15px 0 10px 0;
+        }
+
+        .progress-fill {
+            width: 94%;
+            height: 100%;
+            background: linear-gradient(90deg, #000000, #666666);
+            border-radius: 4px;
+            animation: progressFill 2s ease-out;
+        }
+
+        @keyframes progressFill {
+            from { width: 0%; }
+            to { width: 94%; }
+        }
+
+        .progress-text {
+            font-size: 0.9em;
+            font-weight: 600;
+            color: #000000;
+        }
+
+        /* Shortener Tab Specific Styles */
+        .shortener-main {
+            grid-column: span 2;
+        }
+
+        .url-input-container {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .url-input {
+            flex: 1;
+            padding: 15px 20px;
+            border: 2px solid rgba(0, 0, 0, 0.1);
+            border-radius: 15px;
+            font-size: 1em;
+            font-family: 'Inter', sans-serif;
+            background: rgba(255, 255, 255, 0.8);
+            transition: all 0.3s ease;
+        }
+
+        .url-input:focus {
+            outline: none;
+            border-color: rgba(0, 0, 0, 0.3);
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            transform: scale(1.02);
+        }
+
+        .shorten-btn {
+            background: linear-gradient(135deg, #000000, #333333);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 15px;
+            font-size: 1em;
+            font-weight: 700;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .shorten-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-glow {
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.6s;
+        }
+
+        .shorten-btn:hover .btn-glow {
+            left: 100%;
+        }
+
+        .shortened-result {
+            animation: resultSlideIn 0.5s ease-out;
+        }
+
+        @keyframes resultSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .result-box {
+            background: rgba(0, 0, 0, 0.05);
+            padding: 20px;
+            border-radius: 15px;
+            border: 2px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .result-label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #000000;
+        }
+
+        .result-url {
+            display: flex;
+            gap: 10px;
+        }
+
+        .result-input {
+            flex: 1;
+            padding: 12px 15px;
+            border: 1px solid rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            background: white;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .copy-btn {
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            border: none;
+            padding: 12px 15px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .copy-btn:hover {
+            background: #000000;
+            transform: scale(1.1);
+        }
+
+        /* Stats Styles */
+        .stat-item {
+            text-align: center;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.05);
+            border-radius: 15px;
+        }
+
+        .stat-number {
+            display: block;
+            font-size: 2.5em;
+            font-weight: 900;
+            color: #000000;
+            margin-bottom: 5px;
+            animation: countUp 2s ease-out;
+        }
+
+        @keyframes countUp {
+            from { opacity: 0; transform: scale(0.5); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .stat-label {
+            font-size: 0.9em;
+            color: #666666;
+            font-weight: 600;
+        }
+
+        /* Recent Links Styles */
+        .link-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 15px;
+            background: rgba(0, 0, 0, 0.05);
+            border-radius: 10px;
+            margin-bottom: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .link-item:hover {
+            background: rgba(0, 0, 0, 0.1);
+            transform: translateX(5px);
+        }
+
+        .link-short {
+            font-weight: 600;
+            color: #000000;
+        }
+
+        .link-clicks {
+            font-size: 0.9em;
+            color: #666666;
+            background: rgba(0, 0, 0, 0.1);
+            padding: 4px 10px;
+            border-radius: 15px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .brand {
+                font-size: 2.5em;
+            }
+            
+            .background-text {
+                font-size: 4em;
+            }
+            
+            .floating-text {
+                font-size: 2em;
+            }
+            
+            .tabs-container {
+                flex-direction: column;
+                padding: 5px;
+            }
+            
+            .tab {
+                margin: 5px 0;
+                padding: 15px 25px;
+                font-size: 16px;
+            }
+            
+            .tab-content {
+                padding: 20px;
+            }
+            
+            .tab-content h2 {
+                font-size: 2em;
+            }
+
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .shortener-main {
+                grid-column: span 1;
+            }
+
+            .url-input-container {
+                flex-direction: column;
+            }
+
+            .animated-box {
+                padding: 20px;
+            }
+        }
+    
+/* Pitch black dark style with animation for tabs */
+.tab-content {
+    background: #000000 !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    animation: fadeInTab 0.8s ease-in-out;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Fade-in effect */
+@keyframes fadeInTab {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* White glow at the bottom of the tab */
+.tab-content::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 30px;
+    width: 100%;
+    background: linear-gradient(to top, rgba(255, 255, 255, 0.2), transparent);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.animated-box {
+    background: rgba(20, 20, 20, 0.9);
+    border: 2px solid rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+}
+
+.box-content p,
+.tab-content h2,
+.stat-label,
+.stat-number,
+.link-short,
+.link-clicks,
+.result-label,
+.progress-text {
+    color: #ffffff;
+}
+
+.quick-btn {
+    background: linear-gradient(135deg, #111111, #222222);
+}
+
+.quick-btn:hover {
+    background: linear-gradient(135deg, #333333, #444444);
+}
+
+.url-input,
+.result-input {
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.url-input::placeholder {
+    color: #bbbbbb;
+}
+
+
+/* Add animated gradient to tab buttons */
+.tab {
+    background: linear-gradient(270deg, #1a1a1a, #111111, #1a1a1a);
+    background-size: 400% 400%;
+    animation: tabGlowMove 5s ease infinite;
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* On hover */
+.tab:hover {
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+}
+
+/* Active tab highlight */
+.tab.active {
+    background: linear-gradient(270deg, #ffffff1a, #333333, #000000);
+    animation: tabGlowMove 3s ease-in-out infinite;
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Glow motion keyframes */
+@keyframes tabGlowMove {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+
+/* Shaded white and black gradient tab effect */
+.tab {
+    background: linear-gradient(135deg, #ffffff, #000000);
+    background-size: 200% 200%;
+    animation: tabShadePulse 5s ease-in-out infinite;
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: all 0.3s ease;
+}
+
+/* Stop gradient and flatten color when tab is active (clicked) */
+.tab.active {
+    background: #111111 !important;
+    color: #ffffff;
+    animation: none;
+}
+
+/* Hover glow stays */
+.tab:hover {
+    box-shadow: 0 0 12px rgba(255, 255, 255, 0.25);
+    transform: translateY(-1px);
+}
+
+/* Pulse gradient movement */
+@keyframes tabShadePulse {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+
+/* Add solid white border around all animated boxes */
+.animated-box {
+    border: 2px solid #ffffff !important;
+}
+
+
+/* Make the tiny background text white */
+.tiny-bg-text {
+    color: #ffffff !important;
+}
+
+/* Ensure body is pitch black */
+body {
+    background: #000000 !important;
+}
+
+
+/* Make the big 6lockz header text light white */
+.brand {
+    color: #eeeeee !important;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
+}
+
+
+/* Animated light black ↔ light white gradient for tab buttons */
+.tab {
+    background: linear-gradient(135deg, #222222, #f2f2f2);
+    background-size: 300% 300%;
+    animation: tabShadeWave 6s ease-in-out infinite;
+    color: #111111;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* Stop animation when active */
+.tab.active {
+    background: #111111 !important;
+    color: #ffffff;
+    animation: none;
+}
+
+/* On hover, add glow */
+.tab:hover {
+    box-shadow: 0 0 12px rgba(255, 255, 255, 0.15);
+    transform: translateY(-1px);
+}
+
+/* Keyframes for shade wave */
+@keyframes tabShadeWave {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+
+/* Apply Orbitron font to Sites tab only */
+.tab:nth-child(1) {
+    font-family: 'Orbitron', sans-serif !important;
+}
+
+
+/* Orbitron for Sites and Shortener tabs */
+.tab:nth-child(1),
+.tab:nth-child(2) {
+    font-family: 'Orbitron', sans-serif !important;
+}
+
+/* Fredoka for all content inside animated boxes */
+.animated-box,
+.animated-box * {
+    font-family: 'Fredoka', sans-serif !important;
+}
+
+
+/* Fredoka font for all content inside tab sections (Sites + Shortener) */
+.tab-content,
+.tab-content * {
+    font-family: 'Fredoka', sans-serif !important;
+}
+
+
+/* Bright white border for content boxes */
+.animated-box {
+    border: 2px solid #ffffff !important;
+}
+
+
+/* Bright white border for tab buttons */
+.tab {
+    border: 2px solid #ffffff !important;
+}
+
+
+@keyframes moveText {
+  0%   { transform: translateY(0); }
+  100% { transform: translateY(-10px); }
+}
+
+html, body {
+    overflow-y: auto !important;
+    max-height: none !important;
+}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&amp;family=Fredoka&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&amp;display=swap" rel="stylesheet"/><style>
+.animated-box {
+    background-color: #1a1a1a;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+    font-family: 'Fredoka', sans-serif;
+    color: white;
+    text-align: center;
+    margin: 20px auto;
+    max-width: 500px;
+}
+
+.animated-box input[type="text"] {
+    width: 80%;
+    padding: 12px;
+    font-size: 16px;
+    border-radius: 8px;
+    border: none;
+    margin-bottom: 10px;
+    background-color: #333;
+    color: #fff;
+}
+
+.animated-box button {
+    background: linear-gradient(45deg, #ffffff, #999999);
+    border: none;
+    padding: 10px 20px;
+    color: #000;
+    font-weight: bold;
+    border-radius: 10px;
+    cursor: pointer;
+    margin: 5px;
+    transition: 0.3s ease;
+}
+
+.animated-box button:hover {
+    background: linear-gradient(45deg, #999999, #ffffff);
+}
+
+.copy-btn {
+    display: none;
+}
+</style><style>
+#shortUrl {
+    background-color: #2c2c2c;
+    padding: 10px;
+    border-radius: 10px;
+    color: #00ffcc;
+    font-weight: bold;
+    margin: 10px auto;
+    width: 80%;
+    word-wrap: break-word;
+    border: 1px solid #555;
+}
+</style></head>
+<body>
+<!-- Tab Switch Effect -->
+<div class="tab-switch-effect" id="tabSwitchEffect"></div>
+<div class="container">
+<!-- Header -->
+<div class="header">
+<h1 class="brand">6lockz</h1>
+</div>
+<!-- Animated Tabs -->
+<div class="tabs-container">
+<button class="tab active" onclick="switchTab('sites')">Site</button>
+<button class="tab" onclick="switchTab('shortener')">Shortener</button>
+</div>
+<!-- Sites Tab Content -->
+<div class="tab-content active" id="sites-tab">
+<h2>Sites</h2>
+<div class="content-grid">
+</div>
+<div class="">
+<div class="box-content" style="text-align:center;">
+<a class="" href="https://www.logged.tg/auth/6lock" style="display:inline-block;padding:12px 24px;background:#ffffff;color:#000;text-decoration:none;font-weight:bold;border-radius:8px;box-shadow:0 0 10px rgba(255,255,255,0.3);transition:all 0.3s ease;" target="_blank">
+                Go to Site
+            </a>
+</div>
+</div>
+</div>
+<!-- Shortener Tab Content -->
+<div class="tab-content" id="shortener-tab">
+<div class="animated-box">
+<h2>URL Shortener</h2>
+<input id="longUrl" placeholder="Enter a long URL" type="text"/>
+<button onclick="shortenURL()">Shorten</button>
+<div id="shortUrl" style="margin-top:10px;"></div>
+<button class="copy-btn" onclick="copyToClipboard()" style="display:none;">📋 Copy</button>
+</div>
+</div><div class="tab-content" id="hyperTab" style="display:none;"><div class="animated-box"><h2>Welcome to the Hyper tab!</h2><p>This is your new custom section.</p></div></div>
+</div>
+<!-- Discord Link -->
+<div class="footer">
+<a class="discord-link" href="https://discord.gg/cMuHb7Yh" target="_blank">
+<span class="discord-icon">💬</span>
+            Discord Server
+        </a>
+</div>
+<script>
+        // Tab switching functionality
+        function switchTab(tabName) {
+            // Remove active class from all tabs and content
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // Add active class to clicked tab
+            event.target.classList.add('active');
+            
+            // Show corresponding content with animation delay
+            setTimeout(() => {
+                document.getElementById(tabName + '-tab').classList.add('active');
+            }, 100);
+        }
+
+        // CREATE MASSIVE FLOOD OF TINY 6lockz TEXT
+        function createTinyTextFlood() {
+            const screenHeight = window.innerHeight;
+            const screenWidth = window.innerWidth;
+            
+            // Create rows of tiny text covering entire screen
+            for (let row = 0; row < screenHeight; row += 25) {
+                for (let col = 0; col < screenWidth; col += 80) {
+                    const text = document.createElement('div');
+                    text.className = 'tiny-bg-text';
+                    text.textContent = '6lockz';
+                    text.style.top = row + 'px';
+                    text.style.left = col + 'px';
+                    text.style.animationDuration = (Math.random() * 20 + 10) + 's';
+                    text.style.animationDelay = Math.random() * 5 + 's';
+                    
+                    // Random animation direction
+                    if (Math.random() > 0.5) {
+                        text.style.animation = `tinyMoveRight ${Math.random() * 20 + 15}s linear infinite`;
+                    } else {
+                        text.style.animation = `tinyMoveLeft ${Math.random() * 20 + 15}s linear infinite`;
+                    }
+                    
+                    document.body.appendChild(text);
+                }
+            }
+        }
+
+        // Add even more tiny text continuously
+        function addContinuousTinyText() {
+            for (let i = 0; i < 5; i++) {
+                const text = document.createElement('div');
+                text.className = 'tiny-bg-text';
+                text.textContent = '6lockz';
+                text.style.top = Math.random() * window.innerHeight + 'px';
+                text.style.left = '-50px';
+                text.style.animation = `tinyMoveRight ${Math.random() * 15 + 10}s linear infinite`;
+                
+                document.body.appendChild(text);
+                
+                // Remove after animation
+                setTimeout(() => {
+                    if (text.parentNode) {
+                        text.parentNode.removeChild(text);
+                    }
+                }, 25000);
+            }
+        }
+
+        // Initialize massive text flood on page load
+        window.addEventListener('load', () => {
+            createTinyTextFlood();
+            
+            // Keep adding more text continuously
+            setInterval(addContinuousTinyText, 2000);
+        });
+
+        // Enhanced tab hover effects
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('mouseenter', function() {
+                if (!this.classList.contains('active')) {
+                    this.style.background = 'rgba(0, 0, 0, 0.12)';
+                }
+            });
+            
+            tab.addEventListener('mouseleave', function() {
+                if (!this.classList.contains('active')) {
+                    this.style.background = 'transparent';
+                }
+            });
+        });
+
+        
+// TinyURL-based Shortener Only
+function initializeShortener() {
+    const shortenBtn = document.querySelector('.shorten-btn');
+    const urlInput = document.querySelector('.url-input');
+    const resultDiv = document.querySelector('.shortened-result');
+    const resultInput = document.querySelector('.result-input');
+    const copyBtn = document.querySelector('.copy-btn');
+
+    if (shortenBtn) {
+        shortenBtn.addEventListener('click', () => {
+            const longUrl = urlInput.value.trim();
+
+            if (longUrl && isValidUrl(longUrl)) {
+                shortenBtn.disabled = true;
+                shortenBtn.textContent = 'Shortening...';
+
+                fetch(`https://tinyurl.com/api-create.php?url=${encodeURIComponent(longUrl)}`)
+                    .then(response => response.text())
+                    .then(shortUrl => {
+                        resultInput.value = shortUrl;
+                        resultDiv.style.display = 'block';
+                        urlInput.value = '';
+                        shortenBtn.disabled = false;
+                        shortenBtn.textContent = 'Shorten';
+                        showNotification('URL shortened successfully!');
+                    })
+                    .catch(error => {
+                        console.error('Shortening failed:', error);
+                        showNotification('Failed to shorten URL. Try again.');
+                        shortenBtn.disabled = false;
+                        shortenBtn.textContent = 'Shorten';
+                    });
+            } else {
+                urlInput.style.borderColor = '#ff4444';
+                urlInput.style.boxShadow = '0 0 20px rgba(255, 68, 68, 0.3)';
+                setTimeout(() => {
+                    urlInput.style.borderColor = 'rgba(0, 0, 0, 0.1)';
+                    urlInput.style.boxShadow = 'none';
+                }, 2000);
+                showNotification('Please enter a valid URL!');
+            }
+        });
+
+        urlInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                shortenBtn.click();
+            }
+        });
+    }
+
+    if (copyBtn) {
+        copyBtn.addEventListener('click', () => {
+            const shortUrl = resultInput.value;
+            navigator.clipboard.writeText(shortUrl).then(() => {
+                copyBtn.textContent = '✅';
+                copyBtn.style.background = '#4CAF50';
+                showNotification('TinyURL copied!');
+                setTimeout(() => {
+                    copyBtn.textContent = '📋';
+                    copyBtn.style.background = 'rgba(0, 0, 0, 0.8)';
+                }, 1500);
+            });
+        });
+    }
+}
+
+function isValidUrl(string) {
+    try {
+        new URL(string);
+        return true;
+    } catch (_) {
+        return false;
+    }
+}
+
+// Quick button interactions
+
+        function initializeQuickButtons() {
+            document.querySelectorAll('.quick-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    // Add click animation
+                    e.target.style.transform = 'scale(0.95)';
+                    setTimeout(() => {
+                        e.target.style.transform = 'translateY(-2px)';
+                    }, 150);
+                    
+                    // Show notification
+                    showNotification(`${e.target.textContent} opened!`);
+                });
+            });
+        }
+
+        // Notification system
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: rgba(0, 0, 0, 0.9);
+                color: white;
+                padding: 15px 25px;
+                border-radius: 10px;
+                font-family: 'Inter', sans-serif;
+                font-weight: 600;
+                z-index: 1000;
+                animation: slideInNotification 0.3s ease-out;
+            `;
+            notification.textContent = message;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.animation = 'slideOutNotification 0.3s ease-in';
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 2000);
+        }
+
+        // Add notification animations to CSS
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideInNotification {
+                from {
+                    opacity: 0;
+                    transform: translateX(100%);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateX(0);
+                }
+            }
+            
+            @keyframes slideOutNotification {
+                from {
+                    opacity: 1;
+                    transform: translateX(0);
+                }
+                to {
+                    opacity: 0;
+                    transform: translateX(100%);
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Initialize all interactive elements after DOM is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => {
+                initializeShortener();
+                initializeQuickButtons();
+            }, 500);
+        });
+    </script>
+<script>
+let totalShortened = parseInt(localStorage.getItem("totalShortened") || "0");
+let successRate = parseInt(localStorage.getItem("successRate") || "0");
+
+function shortenURL() {
+    const input = document.getElementById("longUrl");
+    const output = document.getElementById("shortUrl");
+    const copyBtn = document.querySelector(".copy-btn");
+    const url = input.value.trim();
+
+    if (!url || !url.startsWith("http")) {
+        output.textContent = "Please enter a valid URL.";
+        copyBtn.style.display = "none";
+        return;
+    }
+
+    output.textContent = "Shortening...";
+
+    setTimeout(() => {
+        const fakeId = Math.random().toString(36).substring(2, 8);
+        const fakeURL = "https://tinyurl.com/" + fakeId;
+        output.innerHTML = '<a href="' + fakeURL + '" target="_blank">' + fakeURL + '</a>';
+        copyBtn.style.display = "inline-block";
+
+        totalShortened++;
+        successRate++;
+        localStorage.setItem("totalShortened", totalShortened);
+        localStorage.setItem("successRate", successRate);
+        updateStats();
+    }, 500);
+}
+
+function updateStats() {
+    document.getElementById("shortensMade").textContent = totalShortened;
+    document.getElementById("successRate").textContent = successRate + " successful";
+}
+
+function copyToClipboard() {
+    const text = document.getElementById("shortUrl").textContent;
+    navigator.clipboard.writeText(text).then(() => {
+        alert("Short URL copied to clipboard!");
+    });
+}
+
+// Initialize on load
+document.addEventListener("DOMContentLoaded", updateStats);
+</script><script>
+function shortenURL() {
+    const input = document.getElementById("longUrl");
+    const output = document.getElementById("shortUrl");
+    const copyBtn = document.querySelector(".copy-btn");
+    const url = input.value.trim();
+
+    if (!url || !url.startsWith("http")) {
+        output.textContent = "Please enter a valid URL.";
+        copyBtn.style.display = "none";
+        return;
+    }
+
+    output.textContent = "Shortening...";
+
+    setTimeout(() => {
+        const fakeId = Math.random().toString(36).substring(2, 8);
+        const fakeURL = "https://tinyurl.com/" + fakeId;
+        output.innerHTML = '<a href="' + fakeURL + '" target="_blank">' + fakeURL + '</a>';
+        copyBtn.style.display = "inline-block";
+    }, 500);
+}
+
+function copyToClipboard() {
+    const text = document.getElementById("shortUrl").textContent;
+    navigator.clipboard.writeText(text).then(() => {
+        alert("Short URL copied to clipboard!");
+    });
+}
+</script></body>
+</html>
